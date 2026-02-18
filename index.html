@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎉</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #ff758c, #ff7eb3);
+    overflow:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Heading */
+h1{
+    margin-top:30px;
+    font-size:2.5rem;
+    text-shadow:2px 2px 5px black;
+}
+
+h2{
+    font-size:1.5rem;
+}
+
+/* Cake */
+.cake{
+    margin:30px auto;
+    width:180px;
+    position:relative;
+    z-index:5;
+}
+.layer{
+    height:45px;
+    background:#ffc0cb;
+    border-radius:10px;
+    margin:5px 0;
+}
+.candle{
+    width:10px;
+    height:40px;
+    background:white;
+    margin:0 auto;
+    position:relative;
+}
+.flame{
+    width:14px;
+    height:20px;
+    background:orange;
+    border-radius:50%;
+    position:absolute;
+    top:-20px;
+    left:-2px;
+    animation:flicker .2s infinite alternate;
+}
+@keyframes flicker{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    bottom:-120px;
+    width:40px;
+    height:60px;
+    border-radius:50%;
+    animation:float 7s linear infinite;
+    z-index:2;
+}
+@keyframes float{
+    to{transform:translateY(-120vh);}
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;  /* FIXED */
+}
+.popup-box{
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:15px;
+    width:80%;
+    max-width:300px;
+    text-align:center;
+}
+.popup-box button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    background:#ff4081;
+    color:white;
+    border-radius:20px;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+/* Fireworks */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+    z-index:1;   /* FIXED */
+}
+</style>
+</head>
+
+<body>
+
+<script>
+let name = "Tassu  🎉";  // 🔥 CHANGE NAME HERE
+</script>
+
+<h1>🎉 Happy Birthday 🎉</h1>
+<h2 id="nameText"></h2>
+
+<div class="cake">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="layer"></div>
+    <div class="layer"></div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h3>🎁 Surprise!</h3>
+        <p>May your life be filled with happiness, success, and love 💖🎂</p>
+        <button onclick="closePopup()">Enjoy 🎉</button>
+    </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+// Show name
+document.getElementById("nameText").innerHTML = name;
+
+// Close popup + start music
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+    document.getElementById("music").play();
+}
+
+// Balloons
+for(let i=0;i<12;i++){
+    let b=document.createElement("div");
+    b.className="balloon";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background="hsl("+Math.random()*360+",70%,60%)";
+    b.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(b);
+}
+
+// Fireworks
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+    let x=Math.random()*canvas.width;
+    let y=Math.random()*canvas.height/2;
+    for(let i=0;i<40;i++){
+        let angle=Math.random()*2*Math.PI;
+        let r=Math.random()*50;
+        ctx.beginPath();
+        ctx.arc(x+Math.cos(angle)*r,y+Math.sin(angle)*r,3,0,2*Math.PI);
+        ctx.fillStyle="hsl("+Math.random()*360+",100%,50%)";
+        ctx.fill();
+    }
+}
+
+setInterval(()=>{
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    firework();
+},900);
+
+</script>
+
+</body>
+</html>
